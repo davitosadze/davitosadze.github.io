@@ -36,7 +36,7 @@ export function Hero() {
           </a>
         </div>
         <p className="android-note">
-          <span className="android-dot" /> Crafted for Android. Coming to Google Play.
+          <span className="android-dot" /> Available now on Google Play.
         </p>
       </div>
       <div className="hero-art">
