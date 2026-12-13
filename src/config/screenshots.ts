@@ -2,7 +2,7 @@ export type ScreenshotId =
   'home' | 'gameplay' | 'levels' | 'bottle-broken' | 'shop' | 'level-complete';
 export type ScreenshotCrop = { x: number; y: number; width: number; height: number };
 export type GameScreen = {
-  id: ScreenshotId;
+  id: string;
   title: string;
   caption: string;
   src: string;

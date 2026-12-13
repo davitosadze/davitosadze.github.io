@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/fraunces';
 import './globals.css';
-import { Header } from '@/components/header';
-import { Footer } from '@/components/footer';
 import { siteConfig } from '@/config/site';
 import { pageMetadata } from '@/config/metadata';
 export const metadata: Metadata = {
@@ -18,9 +16,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

@@ -13,6 +13,7 @@ export function Footer() {
           <Link href="/">Home</Link>
           <Link href="/privacy/">Privacy Policy</Link>
           <Link href="/support/">Support</Link>
+          <Link href="/restoroo/">Restoroo</Link>
         </nav>
       </div>
       <div className="footer-bottom">

@@ -1,16 +1,16 @@
 import { ScreenshotImage } from './screenshot-image';
-import { getScreenshot, type ScreenshotId } from '@/config/screenshots';
+import { getScreenshot, type GameScreen, type ScreenshotId } from '@/config/screenshots';
 import { Icon } from './icons';
 export function GameScreenshot({
-  id,
   priority = false,
   className = '',
-}: {
-  id: ScreenshotId;
+  ...source
+}: ({ id: ScreenshotId } | { screen: GameScreen }) & {
   priority?: boolean;
   className?: string;
 }) {
-  const screen = getScreenshot(id);
+  const screen = 'screen' in source ? source.screen : getScreenshot(source.id);
+  const { id } = screen;
   return (
     <div
       className={`game-screenshot ${className}`}

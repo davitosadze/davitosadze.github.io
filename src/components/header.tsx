@@ -9,6 +9,7 @@ const links = [
   { name: 'Features', href: '/#features' },
   { name: 'Screenshots', href: '/#screenshots' },
   { name: 'Support', href: '/support/' },
+  { name: 'Restoroo', href: '/restoroo/' },
 ];
 export function Header() {
   const [open, setOpen] = useState(false);

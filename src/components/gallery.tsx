@@ -5,12 +5,22 @@ import { galleryScreenshots, type GameScreen } from '@/config/screenshots';
 import { GameScreenshot } from './game-screenshot';
 import { SectionHeading } from './section-heading';
 import { Icon } from './icons';
-export function ScreenshotGallery() {
+export function ScreenshotGallery({
+  screens = galleryScreenshots,
+  name = 'Balance Keeper',
+  lead = 'A world of glass, gold, and just the right amount of challenge.',
+  note = 'Cropped from the supplied store images. Select a screen for a closer look.',
+}: {
+  screens?: GameScreen[];
+  name?: string;
+  lead?: string;
+  note?: string;
+}) {
   const [selected, setSelected] = useState<GameScreen | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
-  const available = galleryScreenshots;
+  const available = screens;
   function close() {
     dialog.current?.close();
   }
@@ -35,7 +45,7 @@ export function ScreenshotGallery() {
             </>
           }
         >
-          A world of glass, gold, and just the right amount of challenge.
+          {lead}
         </SectionHeading>
         <div className="gallery-controls">
           <button
@@ -53,8 +63,7 @@ export function ScreenshotGallery() {
         </div>
       </div>
       <h3 className="gallery-subtitle">
-        Inside Balance Keeper{' '}
-        <span>{String(available.length).padStart(2, '0')} glimpses of the game</span>
+        Inside {name} <span>{String(available.length).padStart(2, '0')} glimpses of the game</span>
       </h3>
       <div
         className="gallery-track"
@@ -76,13 +85,13 @@ export function ScreenshotGallery() {
                   document.body.style.overflow = 'hidden';
                 }}
               >
-                <GameScreenshot id={screen.id} />
+                <GameScreenshot screen={screen} />
                 <span className="expand-icon">
                   <Icon name="expand" size={18} />
                 </span>
               </button>
             ) : (
-              <GameScreenshot id={screen.id} />
+              <GameScreenshot screen={screen} />
             )}
             <figcaption>
               <span>0{index + 1}</span>
@@ -96,7 +105,7 @@ export function ScreenshotGallery() {
       </div>
       <p className="gallery-note">
         {available.length
-          ? 'Cropped from the supplied store images. Select a screen for a closer look.'
+          ? note
           : 'The real game, soon in view. Official screenshots are on their way.'}
       </p>
       <dialog

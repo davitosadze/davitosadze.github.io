@@ -1,0 +1,197 @@
+/* Restoroo theme. Everything is scoped to .restoroo so Balance Keeper pages are unaffected. */
+body:has(.restoroo) {
+  background: #080f25;
+}
+.restoroo {
+  --paper: #080f25;
+  --paper-deep: #101a38;
+  --forest: #ffc531;
+  --forest-light: #ffd45c;
+  --ink: #eef2ff;
+  --muted: #b4bfdd;
+  --gold: #ffc531;
+  --line: #263256;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+.restoroo .resto-header {
+  max-width: 1160px;
+  margin: auto;
+  padding: 18px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 34px;
+  border-bottom: 1px solid var(--line);
+}
+.resto-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--serif);
+  font-size: 22px;
+}
+.resto-brand img {
+  border-radius: 11px;
+}
+.resto-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-left: auto;
+  font-size: 13px;
+}
+.resto-header nav a:hover,
+.resto-footer a:hover {
+  color: var(--gold);
+}
+.restoroo .play-button {
+  color: #17213f;
+  box-shadow: none;
+}
+.restoroo a.play-button:hover {
+  background: var(--forest-light);
+}
+.resto-hero {
+  max-width: 1040px;
+  margin: auto;
+  padding: 56px 30px 72px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 60px;
+  text-align: center;
+}
+.resto-logo {
+  width: min(100%, 420px);
+  height: auto;
+  margin: 0 auto 8px;
+}
+.resto-hero p {
+  max-width: 440px;
+  margin: 0 auto 26px;
+  color: var(--muted);
+}
+.resto-hero .resto-tagline {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.resto-hero-shot {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: auto;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+}
+.resto-features {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 30px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.restoroo .gallery-section {
+  margin-top: 40px;
+}
+.restoroo .expand-icon {
+  color: #17213f;
+}
+.resto-features article {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+}
+.resto-features h2 {
+  font-size: 21px;
+  letter-spacing: -0.4px;
+  margin-bottom: 10px;
+}
+.resto-features p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.resto-footer {
+  max-width: 1160px;
+  margin: auto;
+  padding: 24px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Overrides for the shared gallery, support and privacy styles, which use light-theme colors. */
+.restoroo :is(.eyebrow, .gallery-note, .back-link, .policy-intro, .support-privacy),
+.restoroo :is(.gallery-item figcaption *, .gallery-subtitle > span, .details-plus),
+.restoroo .policy-content :is(p, .policy-list, .policy-section-heading > span),
+.restoroo .privacy-layout :is(aside a, aside a > span) {
+  color: var(--muted);
+}
+.restoroo .back-link:hover,
+.restoroo .privacy-layout aside a:hover {
+  color: var(--gold);
+}
+.restoroo .support-contact {
+  background: var(--paper-deep);
+  border-color: var(--line);
+}
+.restoroo .contact-icon {
+  background: var(--line);
+  color: var(--gold);
+}
+.restoroo .contact-button {
+  color: #17213f;
+}
+.restoroo .contact-button:hover {
+  background: var(--forest-light);
+}
+.restoroo .support-categories summary > svg {
+  color: var(--gold);
+}
+.restoroo .bug-details {
+  border-color: var(--line);
+}
+
+@media (max-width: 800px) {
+  .resto-hero {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding-top: 32px;
+  }
+  .resto-features {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .restoroo .resto-header {
+    padding: 14px 20px;
+  }
+  .resto-header nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+  /* The hero already has a store button, and two rows are enough on a phone. */
+  .restoroo .resto-header .play-button {
+    display: none;
+  }
+  .resto-features {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+}
+
+.restoroo .lightbox::backdrop {
+  background: #050a1aee;
+}

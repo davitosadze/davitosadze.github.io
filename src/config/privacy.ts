@@ -4,12 +4,14 @@ const p = (text: string): PolicyBlock => ({ type: 'p', text });
 const list = (...items: string[]): PolicyBlock => ({ type: 'list', items });
 const link = (url: string): PolicyBlock => ({ type: 'link', url });
 
-export const privacyConfig: {
+export type PrivacyConfig = {
   verified: boolean;
   lastUpdated: string;
   intro: PolicyBlock[];
   sections: { title: string; blocks: PolicyBlock[]; verified: boolean }[];
-} = {
+};
+
+export const privacyConfig: PrivacyConfig = {
   verified: true,
   lastUpdated: '2026-09-19',
   intro: [

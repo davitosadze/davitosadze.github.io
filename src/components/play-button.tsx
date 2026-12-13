@@ -1,7 +1,14 @@
 import { getPlayStoreUrl } from '@/config/site';
 import { PlayMark } from './icons';
-export function PlayButton({ compact = false }: { compact?: boolean }) {
-  const url = getPlayStoreUrl();
+export function PlayButton({
+  compact = false,
+  name = 'Balance Keeper',
+  url = getPlayStoreUrl(),
+}: {
+  compact?: boolean;
+  name?: string;
+  url?: string | null;
+}) {
   const content = (
     <>
       <PlayMark />
@@ -22,7 +29,7 @@ export function PlayButton({ compact = false }: { compact?: boolean }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Get Balance Keeper on Google Play"
+      aria-label={`Get ${name} on Google Play`}
     >
       {content}
     </a>

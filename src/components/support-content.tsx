@@ -1,56 +1,34 @@
 import Link from 'next/link';
-import { pageMetadata } from '@/config/metadata';
 import { siteConfig } from '@/config/site';
 import { Icon, type IconName } from '@/components/icons';
-export const metadata = pageMetadata(
-  'Support – Balance Keeper',
-  'Get help with Balance Keeper gameplay, purchases, rewards and technical issues.',
-  '/support/',
-);
-const categories: { name: string; icon: IconName; content: string }[] = [
-  {
-    name: 'Gameplay',
-    icon: 'bottle',
-    content:
-      'Check each bottle’s target before placing a weight. Combine the available weights carefully, and use hints, undo or shuffle when you need a little help.',
-  },
-  {
-    name: 'Purchases',
-    icon: 'coins',
-    content:
-      'For a purchase issue, include the item name, the date and your Google Play order reference when contacting support. Never send payment card details or passwords.',
-  },
-  {
-    name: 'Advertising / Rewards',
-    icon: 'star',
-    content:
-      'If an advertising or reward issue occurs, describe what happened, the expected reward and the approximate time. Check your internet connection for features that require it.',
-  },
-  {
-    name: 'Technical Issues',
-    icon: 'hint',
-    content:
-      'Try the troubleshooting steps below. If the issue continues, include your device and app details so it can be investigated.',
-  },
-  {
-    name: 'Feedback',
-    icon: 'leaf',
-    content:
-      'Have a thought about a puzzle, a bottle design or your experience? Include as much detail as you like when contacting support.',
-  },
-];
-export default function SupportPage() {
+export type SupportCategory = { name: string; icon: IconName; content: string };
+
+export function SupportContent({
+  name,
+  categories,
+  backHref,
+  backLabel,
+  privacyHref,
+  offline = false,
+}: {
+  name: string;
+  categories: SupportCategory[];
+  backHref: string;
+  backLabel: string;
+  privacyHref: string;
+  offline?: boolean;
+}) {
   return (
     <div className="document-page support-page">
-      <Link className="back-link" href="/">
-        ← Back to the workshop
+      <Link className="back-link" href={backHref}>
+        ← {backLabel}
       </Link>
       <div className="document-heading">
         <span className="eyebrow">A LITTLE HELP GOES A LONG WAY</span>
         <h1>
-          Balance Keeper <em>Support</em>
+          {name} <em>Support</em>
         </h1>
-        <p>Need help with Balance Keeper? We’re here to help.</p>
+        <p>Need help with {name}? We’re here to help.</p>
       </div>
       <div className="support-layout">
         <div>
@@ -73,7 +51,7 @@ export default function SupportPage() {
             <h2>A few things to try first</h2>
             <ol>
               <li>
-                <strong>Restart the game.</strong> Close Balance Keeper and open it again.
+                <strong>Restart the game.</strong> Close {name} and open it again.
               </li>
               <li>
                 <strong>Check for an update.</strong> Make sure the latest version is installed.
@@ -81,10 +59,12 @@ export default function SupportPage() {
               <li>
                 <strong>Restart your device.</strong> Then try opening the game again.
               </li>
-              <li>
-                <strong>Check your connection.</strong> Some features may require internet
-                connectivity.
-              </li>
+              {!offline && (
+                <li>
+                  <strong>Check your connection.</strong> Some features may require internet
+                  connectivity.
+                </li>
+              )}
             </ol>
           </section>
         </div>
@@ -115,7 +95,7 @@ export default function SupportPage() {
             <ul>
               <li>Device model</li>
               <li>Android version</li>
-              <li>Balance Keeper app version</li>
+              <li>{name} app version</li>
               <li>A description of the issue</li>
               <li>A screenshot or video, if possible</li>
             </ul>
@@ -126,7 +106,7 @@ export default function SupportPage() {
         <Icon name="shield" />
         <p>
           Looking for information about privacy?{' '}
-          <Link href="/privacy/">Read our privacy policy</Link>.
+          <Link href={privacyHref}>Read our privacy policy</Link>.
         </p>
       </div>
     </div>

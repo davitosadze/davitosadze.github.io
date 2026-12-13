@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import { siteConfig } from './site';
-export function pageMetadata(title: string, description: string, path: string): Metadata {
+export function pageMetadata(
+  title: string,
+  description: string,
+  path: string,
+  { name, socialPreview }: Pick<typeof siteConfig, 'name' | 'socialPreview'> = siteConfig,
+): Metadata {
   const origin = siteConfig.url || undefined;
   return {
     title,
@@ -10,17 +15,17 @@ export function pageMetadata(title: string, description: string, path: string): 
       title,
       description,
       type: 'website',
-      siteName: siteConfig.name,
+      siteName: name,
       locale: 'en_US',
       ...(origin
         ? {
             url: `${origin}${path}`,
             images: [
               {
-                url: `${origin}${siteConfig.socialPreview.image}`,
-                width: siteConfig.socialPreview.width,
-                height: siteConfig.socialPreview.height,
-                alt: siteConfig.socialPreview.alt,
+                url: `${origin}${socialPreview.image}`,
+                width: socialPreview.width,
+                height: socialPreview.height,
+                alt: socialPreview.alt,
               },
             ],
           }
@@ -30,7 +35,7 @@ export function pageMetadata(title: string, description: string, path: string): 
       card: 'summary_large_image',
       title,
       description,
-      ...(origin ? { images: [`${origin}${siteConfig.socialPreview.image}`] } : {}),
+      ...(origin ? { images: [`${origin}${socialPreview.image}`] } : {}),
     },
   };
 }

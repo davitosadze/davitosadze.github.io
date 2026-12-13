@@ -1,15 +1,6 @@
 import Link from 'next/link';
-import { pageMetadata } from '@/config/metadata';
-import { privacyConfig, type PolicyBlock } from '@/config/privacy';
+import type { PolicyBlock, PrivacyConfig } from '@/config/privacy';
 import { siteConfig } from '@/config/site';
-export const metadata = {
-  ...pageMetadata(
-    'Privacy Policy – Balance Keeper',
-    'Privacy information and data-practice disclosures for Balance Keeper.',
-    '/privacy/',
-  ),
-  robots: { index: privacyConfig.verified && !!siteConfig.url, follow: true },
-};
 const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 function Blocks({ blocks }: { blocks: PolicyBlock[] }) {
   return blocks.map((block, index) => {
@@ -32,14 +23,24 @@ function Blocks({ blocks }: { blocks: PolicyBlock[] }) {
     return <p key={index}>{block.text}</p>;
   });
 }
-export default function PrivacyPage() {
+export function PolicyPage({
+  config: privacyConfig,
+  eyebrow,
+  backHref,
+  backLabel,
+}: {
+  config: PrivacyConfig;
+  eyebrow: string;
+  backHref: string;
+  backLabel: string;
+}) {
   return (
     <div className="document-page privacy-page">
-      <Link className="back-link" href="/">
-        ← Back to the workshop
+      <Link className="back-link" href={backHref}>
+        ← {backLabel}
       </Link>
       <div className="document-heading">
-        <span className="eyebrow">BALANCE KEEPER</span>
+        <span className="eyebrow">{eyebrow}</span>
         <h1>
           Privacy <em>Policy</em>
         </h1>

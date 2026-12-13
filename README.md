@@ -94,4 +94,12 @@ npm run test:e2e
 The suite runs against the static export and checks required routes, mobile navigation, responsive widths (360–1920 px), asset loading, support interactions, privacy anchors, metadata and disabled store states. Run `npm run test:config` for store URL validation, and `npm run test:configured` for the lightbox and enabled store/email configuration in an isolated temporary build. The latter never modifies the real site configuration. If you prefer an installed Google Chrome instead of downloading Chromium, prefix browser commands with `PLAYWRIGHT_USE_CHROME=1`. See `VERIFICATION.md` for the performed checks.
 
 The five supplied image crops are available in the default gallery and lightbox. No Google Play badge links to a nonexistent listing.
+
 # balance-keeper-web
+
+## Restoroo
+
+The second game lives under `/restoroo/`, with its own privacy policy (`/restoroo/privacy/`) and support page (`/restoroo/support/`).
+
+- App details and the Google Play switch: `src/config/restoroo.ts` (set `googlePlayEnabled` to `true` once the listing is live).
+- Privacy text: `src/config/restoroo-privacy.ts`. Update it before releasing a version that changes what the app collects (ads, analytics, purchases).
